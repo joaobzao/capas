@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.activity.compose.LocalActivity
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -53,6 +54,7 @@ import org.koin.androidx.compose.koinViewModel
 import androidx.compose.runtime.collectAsState
 import com.joaobzao.capas.CapasScreen
 import com.joaobzao.capas.analytics.CapasAnalytics
+import com.joaobzao.capas.review.ReviewPrompter
 
 private enum class BottomTab(
     val route: String,
@@ -78,10 +80,19 @@ fun CapasNavHost(
 
     // Um único observador de rota garante um screen_view por navegação
     // (os blocos composable podem compor mais do que uma vez durante a transição).
+    val activity = LocalActivity.current
+    var previousRoute by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(currentRoute) {
+        // Voltar de uma capa para a lista é um bom momento para pedir avaliação:
+        // a pessoa acabou de usar a app e não está a meio de nada.
+        if (previousRoute == DETAIL_ROUTE && currentRoute != DETAIL_ROUTE && activity != null) {
+            ReviewPrompter.maybeAsk(activity)
+        }
+        previousRoute = currentRoute
+
         val screenName = when (currentRoute) {
             "welcome", "capas", "favorites", "about" -> currentRoute
-            "detail/{id}?source={source}" -> "capa_detail"
+            DETAIL_ROUTE -> "capa_detail"
             else -> null
         }
         screenName?.let { CapasAnalytics.trackScreenView(it) }
@@ -135,7 +146,7 @@ fun CapasNavHost(
 
             // Detalhe
             composable(
-                route = "detail/{id}?source={source}",
+                route = DETAIL_ROUTE,
                 arguments = listOf(
                     navArgument("id") { type = NavType.StringType },
                     navArgument("source") {
@@ -262,6 +273,7 @@ private fun FloatingNavItem(
     }
 }
 
+private const val DETAIL_ROUTE = "detail/{id}?source={source}"
 private const val DETAIL_SOURCE_ALL = "all"
 private const val DETAIL_SOURCE_FAVORITES = "favorites"
 

@@ -19,6 +19,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import android.util.Log
 import com.joaobzao.capas.navigation.CapasNavHost
+import com.joaobzao.capas.review.ReviewPrompter
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,6 +44,11 @@ class MainActivity : ComponentActivity() {
                 CapasNavHost()
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        ReviewPrompter.recordUsage(this)
     }
 
     private fun subscribeToUpdates() {
