@@ -3,8 +3,46 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Capas — Portugal</title>
-  <meta name="description" content="Capas de jornais de Portugal agrupadas por secções." />
+  <title>Capas dos Jornais de Hoje — Portugal | App Capas para Android</title>
+  <meta name="description" content="As primeiras páginas de hoje de mais de 280 jornais portugueses: Público, JN, Correio da Manhã, Expresso, A Bola, Record, jornais regionais e internacionais. Também na app Capas para Android." />
+  <link rel="canonical" href="https://joaobzao.github.io/capas/" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <meta name="theme-color" content="#3366ff" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_PT" />
+  <meta property="og:site_name" content="Capas" />
+  <meta property="og:title" content="Capas dos jornais de hoje — Portugal" />
+  <meta property="og:description" content="As primeiras páginas de mais de 280 jornais portugueses, todas as manhãs. Grátis e sem publicidade, no site ou na app para Android." />
+  <meta property="og:url" content="https://joaobzao.github.io/capas/" />
+  <meta property="og:image" content="https://joaobzao.github.io/capas/icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Capas",
+        "url": "https://joaobzao.github.io/capas/",
+        "inLanguage": "pt-PT",
+        "description": "As capas dos jornais portugueses de hoje, atualizadas todas as manhãs."
+      },
+      {
+        "@type": "MobileApplication",
+        "name": "Capas: Jornais de Portugal",
+        "operatingSystem": "ANDROID",
+        "applicationCategory": "NewsApplication",
+        "inLanguage": "pt-PT",
+        "url": "https://play.google.com/store/apps/details?id=com.joaobzao.capas",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.joaobzao.capas",
+        "image": "https://joaobzao.github.io/capas/icon.png",
+        "description": "As primeiras páginas dos jornais portugueses de hoje, todas num só sítio. Gratuita e sem publicidade.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg:#f9f9fb; --panel:#ffffff; --muted:#555; --text:#111; --accent:#3366ff; --chip:#f0f0f3;
@@ -46,21 +84,35 @@
     .modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;z-index:100;opacity:0;pointer-events:none;transition:opacity .2s}
     .modal.open{opacity:1;pointer-events:auto}
     .modal img{max-width:90%;max-height:90%;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.6)}
+    .intro{margin:0 4px 22px;color:var(--muted);font-size:15px;line-height:1.5;max-width:760px}
+    .intro p{margin:0 0 12px}
+    .play{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;background:#111;color:#fff;text-decoration:none;font-size:14px;font-weight:600;border:1px solid #333}
+    .play:hover{background:#000}
+    .play small{display:block;font-size:10px;font-weight:400;opacity:.8;line-height:1}
+    .cta{margin:34px 4px 0;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--panel);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .cta img{width:56px;height:56px;border-radius:12px}
+    .cta div{flex:1;min-width:200px}
+    .cta strong{display:block;margin-bottom:4px}
     .modal button{position:absolute;top:20px;right:20px;padding:8px 12px;font-size:14px;cursor:pointer;border:none;border-radius:6px;background:#fff;color:#000}
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Capas — Portugal</h1>
+      <h1>Capas dos jornais de hoje</h1>
       <div class="controls">
         <label class="search" aria-label="Pesquisar jornal">
           🔍 <input id="q" type="search" placeholder="Pesquisar jornal..." />
         </label>
         <button id="themeToggle" class="btn">🌙 Dark</button>
         <span id="status" class="badge">A carregar…</span>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.joaobzao.capas&amp;referrer=utm_source%3Dsite%26utm_medium%3Dheader" rel="noopener"><span>▶</span><span><small>Disponível no</small>Google Play</span></a>
       </div>
     </header>
+
+    <div class="intro">
+      <p>As primeiras páginas de hoje de mais de 280 jornais e revistas, atualizadas todas as manhãs: jornais nacionais (Público, Jornal de Notícias, Correio da Manhã, Diário de Notícias, Expresso), desportivos (A Bola, Record, O Jogo), economia (Jornal de Negócios, ECO), mais de 140 jornais regionais e a imprensa internacional.</p>
+    </div>
 
     <div id="content" class="sections">
       <div class="grid" id="skeleton">
@@ -70,6 +122,15 @@
         <div class="sk-card skeleton"></div>
       </div>
     </div>
+
+    <aside class="cta">
+      <img src="icon.png" alt="Ícone da app Capas" width="56" height="56" />
+      <div>
+        <strong>Capas para Android</strong>
+        Receba uma notificação quando as capas de hoje chegam, guarde os seus jornais favoritos e veja cada capa em ecrã inteiro. Grátis e sem publicidade.
+      </div>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.joaobzao.capas&amp;referrer=utm_source%3Dsite%26utm_medium%3Dfooter" rel="noopener"><span>▶</span><span><small>Disponível no</small>Google Play</span></a>
+    </aside>
 
     <div class="footer" id="footer"></div>
   </div>
@@ -82,7 +143,9 @@
 
   <script>
     const JSON_URL = "./capas.json";
-    const SECTION_ORDER = ["Jornais Nacionais", "Desporto", "Economia e Gestão"];
+    const PREFERRED_ORDER = ["Jornais Nacionais", "Desporto", "Economia e Gestão", "Regionais", "Internacional"];
+    // Secções conhecidas primeiro, depois qualquer secção nova que apareça no JSON.
+    const sectionOrder = () => [...PREFERRED_ORDER, ...Object.keys(DATA).filter(k => !PREFERRED_ORDER.includes(k))];
 
     const elContent = document.getElementById("content");
     const elStatus  = document.getElementById("status");
@@ -100,7 +163,7 @@
     function render() {
       elContent.innerHTML = "";
       let total = 0;
-      SECTION_ORDER.forEach((secName) => {
+      sectionOrder().forEach((secName) => {
         const list = (DATA[secName] || []).filter(item => byQuery(item.nome));
         total += list.length;
         if (!list.length) return;
@@ -148,7 +211,11 @@
         document.getElementById("skeleton")?.remove();
         render();
         elStatus.textContent="Pronto";
-        elFooter.textContent=`Capas carregadas • Fonte: capas.json`;
+        const dates = Object.values(DATA).flat().map(i => i.lastUpdated).filter(Boolean).sort();
+        const latest = dates[dates.length-1];
+        elFooter.textContent = latest
+          ? `Capas atualizadas a ${new Date(latest+"T12:00:00").toLocaleDateString("pt-PT",{day:"numeric",month:"long",year:"numeric"})}`
+          : "Capas carregadas";
       } catch(err){
         console.error(err);
         document.getElementById("skeleton")?.remove();
