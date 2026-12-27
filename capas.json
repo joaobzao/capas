@@ -1669,6 +1669,614 @@
       "lastUpdated": "2026-07-10"
     }
   ],
+  "Revistas": [
+    {
+      "id": "nova-gente",
+      "nome": "Nova Gente",
+      "url": "https://imgs.vercapas.com/covers/nova-gente/2026/nova-gente-2026-12-26-1a7cd875.jpg",
+      "lastUpdated": "2026-12-26"
+    },
+    {
+      "id": "vidas-cm",
+      "nome": "Vidas | CM",
+      "url": "https://imgs.vercapas.com/covers/vidas-cm/2026/vidas-cm-2026-12-26-18f5eb39.jpg",
+      "lastUpdated": "2026-12-26"
+    },
+    {
+      "id": "fugas-publico",
+      "nome": "Fugas-Público",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Am5ogaTRKukGlvOfiScGJSqfkgNZsuEZLkAH1BsGlbez0EBotG2jIhg%2FXmQHoq708BgOKeAHuIdTq0LqE%2Fosuu1Kjq3vDihoOtAlxPzjbUuNBf6C%2Bn3wxTzrm6Exqui1o&webp=1",
+      "lastUpdated": "2026-12-26"
+    },
+    {
+      "id": "tv-7dias",
+      "nome": "TV 7Dias",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AGAyde7IoK1VqpMk0WUJLEj%2FEy%2BxTcItbVmtkf93hdg23%2Fd6SzXbuWQ6TU%2F6AalVuZK7ewOxli9xLErLW5KpyURNzJnb%2BYJ269ICSrStvHxv9AGs4drOqS1UxtpbCJBiL&webp=1",
+      "lastUpdated": "2026-12-24"
+    },
+    {
+      "id": "lux",
+      "nome": "Lux",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Av5gTlqUPgawLjwwXcDFAIiAaJkt2%2Ffn%2FGiVAIj4Dr0wX5zHIP9COoa3ub0H%2F97IvDTUhRsI%2FZTpJIZFO1g9WZUraGsKSdYKn6bD%2FwzMRzYVj%2BNMr%2FY9TsN7hEmZD2u4E&webp=1",
+      "lastUpdated": "2026-12-23"
+    },
+    {
+      "id": "tv-guia",
+      "nome": "TV Guia",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AlIHNgPlvE9EaEEx29%2BNDCFIhXGVJ6aySA9g7M0SvBDKKnRs5iC9gqglIHXKL5VvtYXs1MKXMH5Dis9KFt%2FzbU%2FPhDV36O8V3J%2BhRy828BmMBYSVUvpLihN84jsdd2qPB&webp=1",
+      "lastUpdated": "2026-12-23"
+    },
+    {
+      "id": "tv-ja",
+      "nome": "TV Já",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AZVncsi5XzqDyn9HWto33r2fv%2Bu%2FgS71JnMrYVzajZA9AirGsmaFWd0BVyiTh4HdazgfXmpnGE3M%2BRALHXzADX1iLxm33w7r3KQfE1hRFBIj2VnzRTlQRAPgRSuzFS4AARa80GSddQkp5UJ9TniCWIQ%3D%3D&webp=1",
+      "lastUpdated": "2026-12-23"
+    },
+    {
+      "id": "lux-decoracao",
+      "nome": "Lux DECO",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3A6qlMfwzALneUKNnZNFNYBHXFkCCLbcu8O8Jx4msaCabaidCU0sf%2BHX40SrHqhXZ0diYRS2zWUP8WYY4Zy5DVtNv6fU3vjgvVrPT%2Bd1TUqkqIue%2F%2FIrY6EBnSmUAEEH5FuQ8av5OCEdsHZ4PGuohh9w%3D%3D&webp=1",
+      "lastUpdated": "2026-12-23"
+    },
+    {
+      "id": "pc-guia",
+      "nome": "PC Guia",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AIasOvR%2F9B02tTVrh9iMcxRuzp1cCvvS5UAAw8TwX9uHUGTqgFCU7RnxXDO6zwTHTCM1ryn6djY6nrv%2FiYYisUX%2FO7GwtH326lMLC0SZ50es5Inzmlyil9M2P1pV%2FTXUq&webp=1",
+      "lastUpdated": "2026-12-23"
+    },
+    {
+      "id": "maria",
+      "nome": "Maria",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AQYdL0ZnSgUSNpgNU8%2BjsBw9w%2Bzu%2F8n13bCWcHN2v9ReLfnHCWwbnxAQhz2LwQIJXMNC2qO5jy8%2BPGW6uFb3KnEJtgXNcurTAOFEJSam%2FL%2BE6oi3E4HL2%2Ftq0H71Zpeah&webp=1",
+      "lastUpdated": "2026-12-22"
+    },
+    {
+      "id": "mariana",
+      "nome": "Mariana",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AtNdTcetr9lqjiwQaJHxlXCBStOvchZImCyenUCSL%2FuBsVF5bVihXwETvZ80wkxbqkPaAmiZfgcEQsucQLWo6X9%2FIqdG38rHwdynoRBP545RXAWglZHYJ%2BbpU64NMWIvO&webp=1",
+      "lastUpdated": "2026-12-21"
+    },
+    {
+      "id": "top",
+      "nome": "Top! Novelas",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Ah1KPKutHU8T72hxoJveUs%2B2vsYL3OnSWDVJl%2FEdeJDgAXNuaB7Qby6kqVTzXP7ZQq6Ikt%2FLTBLxCILtckOz9g9%2FoIUce5YY7%2FzH12XsklSgvpvy%2B01czpJyTQtIdgDTp9lMcJzFoRZUDchkKPH7MVw%3D%3D&webp=1",
+      "lastUpdated": "2026-12-21"
+    },
+    {
+      "id": "boa-onda-cm",
+      "nome": "Boa Onda - CM",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AqJfVJ58%2F9OFe4UDxnqAPuGt0g9dtQORd9RwopieGNF9x6s3LmcP0a9eCsztpf3najradkJF4XDI8jFxxeJ8vVFP2P5gpVd%2Fli1dPfefabfPICEd%2BFNSoX0csv0XtBf2SmrWMs3sMUKal56sPYVY3tQ%3D%3D&webp=1",
+      "lastUpdated": "2026-12-18"
+    },
+    {
+      "id": "ipsilon-publico",
+      "nome": "Ípsilon-Público",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3ArPmUNOVOhRx5ljCF0C4V4fZEZAUDCGO39nm6gGNy%2B32e%2FtmQ%2FMdkmPEtXc6lisqj4hRst2iiurxlFAxeDU7OhotjWtUyhyFAJTBAh9%2Bw8kjNA1vSG4%2FuxF%2B9NY4rxneT&webp=1",
+      "lastUpdated": "2026-12-18"
+    },
+    {
+      "id": "evasoes-jn",
+      "nome": "Evasões | JN",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AuMQfa1MUtIxaVEoR%2FcQ54TVc5PQTcaRK1ZaS8rYLLSVe9EwtlFB8uVU3WokOmmBSsNFbDM5jEEYvMANxhWMPCKERUBqWheH2B1WbSA62lcdb7LoJzgQxrMuQ0%2FSU7FabxAj7g5HpONBUH444TWsP6Q%3D%3D&webp=1",
+      "lastUpdated": "2026-12-17"
+    },
+    {
+      "id": "escape-livre",
+      "nome": "Escape Livre Magazine",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3A6nYNQhyrCCKAfS3VGU3Mv8EgX%2B3yqvVLKWaA4fLW3Ozw45p4tW70oi7DXFxeEzsjP19AQjnkMIwF1I5kOfPr6xvHausN%2FnV1imWW3TWemE%2FpO5tmuuXhRft4zUwd%2FVVS&webp=1",
+      "lastUpdated": "2026-12-14"
+    },
+    {
+      "id": "tudo-sobre-jardins",
+      "nome": "Tudo Sobre Jardins",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AiQwiGafsCBNyVqKJOB%2Bv%2F1j0FYRQaczZYFEIHSkF0qanlzMGhy%2FqLdkDCdk6CZ1RSdrchInV9LuxK%2Fgypmg%2BknndNhcIMRcXJiKPQz%2BN7Dti07VxLJfegkZlDriymFiY&webp=1",
+      "lastUpdated": "2026-12-12"
+    },
+    {
+      "id": "magazine-f",
+      "nome": "F Luxury Magazine",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3ArwKUehV3XNi4T%2BG5MUCInZW46THfqMvBnUxQUnANgdPWTf7H3N1NDqm3LKb9QZHkYvyGFESwl1qiNajgDa%2Btua%2BJbtXbEwfTeozNb60ylKGy5wGxsuf2QRv0bOg0qxey3qQ%2BAPKIds%2B9IZRh8tHLQQ%3D%3D&webp=1",
+      "lastUpdated": "2026-12-07"
+    },
+    {
+      "id": "eurotransporte",
+      "nome": "Eurotransporte",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AcpmpRrjARKAasbZUmYBsAUU1ZNERg5xEj9eLzAQ8tltgs84DAk3ZuxCN42XfSrvb1CSAjY7u%2FhAUVP52f1J2gYA8Qun%2FuBVVoJ9X6lZFoee1rTtduSgHhAA1%2F2dCdRFm&webp=1",
+      "lastUpdated": "2026-12-07"
+    },
+    {
+      "id": "guia-da-internet",
+      "nome": "Guia da INTERNET",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AIKtulCc1Fxhof%2BBN05eLBv%2BOYkU8XvBNHJjuMtNFMbD1L1WFm4bjhYlHSAXWQzhf7Mgj%2BJ71pWTzdkBdIENjnKzIz8sNpKgZXgedTmLv5QRqxkONCBItR9OZg5IB923%2B&webp=1",
+      "lastUpdated": "2026-12-04"
+    },
+    {
+      "id": "saude-e-bem-estar",
+      "nome": "Saúde e Bem-Estar",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AKaW31UXQzl3GG2rxHOanQuxXLxoRhoem%2FQgoNFHCt9j8OpYShx3MJ7ZiFL3MLLwdewOPYYcKB34fFvCuW%2FI3LNL4Mp2HX%2BJ6veCLGGrNn%2BAH%2F9Kz3VAxZQs8apGUKJju&webp=1",
+      "lastUpdated": "2026-12-03"
+    },
+    {
+      "id": "revista-saude",
+      "nome": "Revista Saúda",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3ABxmeRRmRYn10qjTCFAGEJ54x2Ui7a60CfF95G5406szXOgIEp0zu%2FjL%2FIlX%2FVDdRYKTvwu3dSYWgTsEDGTgfAYoPD7gTLYOT5K5DswpP8m2pxEBavCcxlYNNHGzuMQLexI02pJlZ8czxy4gqKCu%2Few%3D%3D&webp=1",
+      "lastUpdated": "2026-12-02"
+    },
+    {
+      "id": "forum-estudante",
+      "nome": "Forum Estudante",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AjUvoup95LcKSfnaCeli%2FheF6ZHdPChnvKix8z5nAj7zn7uQr%2BfAM0H%2B4G1S08EVef%2BQUsWwP%2Fgo8Wj%2FxPqIeAqRFu4aIXokl4iT1rOVXTX7odHeV3mcdHvYsL4aKdVqZ&webp=1",
+      "lastUpdated": "2026-12-02"
+    },
+    {
+      "id": "acp",
+      "nome": "ACP Revista",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AIOPeYFPwr26lw5OIaq6O8DzG7bncOrD85dAeV9KcsopZ54VEd7D8eI4t1BTYh82ValtSad7SO298TGNfvaY2lPm%2FTc6GLtfu2VppOtdQYA%2FXmWmum%2BV7%2FUvoM%2FbnqjaG&webp=1",
+      "lastUpdated": "2026-12-02"
+    },
+    {
+      "id": "magazine-hd",
+      "nome": "Magazine HD",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3A181Wmm42DURg%2FkHVIG2aHdlsmt7DURjDt9UGTTjiUbziqX346%2B4bn1opNeuo5vu6LEo5z8NnloXhjM1WxyqRDIAs1RaYQQ4OcmhRhzfy%2B61kemzRQJ9At3XYlO6IRqxX&webp=1",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "lux-woman",
+      "nome": "Lux WOMAN",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Ae32ZHA4190imfNDXyRnkZhgk9Hbc3Qjd14ci0ZElPm6eWdyTs6Uq3sVIW5Kdc6dSFOiF1ugxPeeVFB8HO%2BPnEjjeqWTszxafHFsyrwmDiIb%2F8901fSJtrhycP8u%2FfR6t&webp=1",
+      "lastUpdated": "2026-11-30"
+    },
+    {
+      "id": "volta-ao-mundo",
+      "nome": "Volta ao Mundo",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AEVu6DUebL520KB2Sksi212iRipqvguNi6y4CcLN685EJcy6oqb1T%2B7zhGGG2b%2FUDCcDBjX7IhL3Fptu4g97Q1GzKxv1Q3PkmZ4o9U55Wy4tQ1sND3gJf8DqXnfEZrrdT&webp=1",
+      "lastUpdated": "2026-11-29"
+    },
+    {
+      "id": "national-geographic",
+      "nome": "National Geographic",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3A06X1W2Km1O%2FZnHa14olRug96gRhgfesScDmroZtUKZD%2FjOf3H9cA652jhEVQMucTZyuStBmdZtN6XDTctzZ9pc9BZgF%2BlkLQDVl4RJcISvQx4EV9wRT5Vr9HiUR8XFsO&webp=1",
+      "lastUpdated": "2026-11-27"
+    },
+    {
+      "id": "vip-interiores",
+      "nome": "Vip-Interiores",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3A6gCk5Ckl7Mqgzr6NVJcUkNLATw6i2YjHDB5SMZfHFNyen1PXfAESNRyjFMby6JcM6mvf%2B7IWU5lNlu3PuNTPlumaEWlhQqKTeGK095d%2BFsuQAWCPzMh0CwCsvbxcoSC7&webp=1",
+      "lastUpdated": "2026-11-27"
+    },
+    {
+      "id": "continente-magazine",
+      "nome": "Continente magazine",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AX2rVjsD41Erdm4yC0k%2F2KnbXw8zW0BuVPtCjEO0j%2FoYzGPdf0iB77DJRkoGaqutPqWXfAUxe%2BRR1wohaV%2B2lPX4HLCfOsRyGBEZeXIYtwvnNlQWNN6Ppe6dei0kznsMI&webp=1",
+      "lastUpdated": "2026-11-27"
+    },
+    {
+      "id": "diabetes",
+      "nome": "Diabetes - Viver em Equilíbrio",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Ayj7srZ4lUdh5%2B51oGjLpcQDcQlfOZP%2F6C0vNX1lqFe%2FYjuoxOEqetK%2FynJ6XEsj2Gq5WHpdlpVZ46mZ3ZtEdPOEsfcnakyOkSrQ5UKFAn7EgOJ8330dw17kkofyvOudU&webp=1",
+      "lastUpdated": "2026-11-26"
+    },
+    {
+      "id": "carros-motores",
+      "nome": "Carros & Motores",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Ah7jDiVlqj5VHwNvCIZbby77M9EMdVymcOkis4ZbwWlQVZBJYDZ5K%2F6nEZgXjofkXSnYh1OgdA53ysVqVFxP2R%2FUjBoTVkOer2VopTQqKag8mQqfh6rQJUx1P6Pj3gaRH&webp=1",
+      "lastUpdated": "2026-11-26"
+    },
+    {
+      "id": "motos",
+      "nome": "Motos",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AwwgAZWJojXTZc4yuHvpk7XHqD6mAEoccQ%2FzpHbCx5LfFbXkkdUNlelDBK%2BQLSmLcnA3s%2FlK2lzJCxwp3A%2FjE4d9gXiQM4UTvpCxi93jaGsLjh06CnzxZU%2BJDR4rEG3mKRLTSUXZMnL56BGXvwJT5uw%3D%3D&webp=1",
+      "lastUpdated": "2026-11-26"
+    },
+    {
+      "id": "caca-caes-de-caca",
+      "nome": "Caça & Cães de Caça",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AALCMkmtdlw%2FLtVMlevKSsHCDU9ScNloXJr2rQBOkZc1XnzHCoTXo%2BhBd%2FWKbt2%2B828siyc7AcfNNcpRcH6YHYZoqjkqL%2FIDZwUPsJqUyfMY7vM7jPlGX5iZglfxFZeU6&webp=1",
+      "lastUpdated": "2026-11-26"
+    },
+    {
+      "id": "noticias-do-mar",
+      "nome": "Notícias do Mar",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3A9OmINHV2MzrY%2Fc%2BisnuRa%2FrZ6ih6z4uATNaLRKBxZ0jSGBdfeHcBqrPWhpXlcDfxEOGgI9%2BldGg1csFyDyXWkvCqovfAdRjwGWsu9tfp%2BPbe3iTsZ0vzRYv3lTbAT%2BxYhtfOEHzKoIbE08slzQT8wA%3D%3D&webp=1",
+      "lastUpdated": "2026-11-25"
+    },
+    {
+      "id": "ensino-magazine",
+      "nome": "Ensino Magazine",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3ALNKjbhwoE9LTXaL0P23mCNxBvZneoIcYUMcZU8C7PousSmCgEy%2FjvTmPlKk0i0SPu7hY2FcZK912ZesA%2F4Bqge%2B7qMXpgu2j1ipjW5TDA50x31s8czhweKrsRuCzuki9&webp=1",
+      "lastUpdated": "2026-11-24"
+    },
+    {
+      "id": "fleet-magazine",
+      "nome": "Fleet Magazine",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AuunkmVk%2FQAICRb8RbpWaeVhvhxz2VlbQCQKGt3PjrwZErWJPmGWe%2BiKa7CoE5fNGzDoLjB3tnaygi4wZrBI%2BRq45YXHRqRdtTU36DSmn08OCkFE%2BpPPbUDAwwxqEWJWH&webp=1",
+      "lastUpdated": "2026-11-23"
+    },
+    {
+      "id": "metropolis",
+      "nome": "Metropolis",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Ai%2BMTPkhU4oA0vca23KEobilal9Gm0yXDlhiDbh5rw5jvfhwEt4Wqu6q2gLjBThpoEpfZkpKJzdTVZ%2BsZdlbMvHwteTLWUsbw6IGWgiwTHeKLmmsK%2BT1upUPZhguJsbY3&webp=1",
+      "lastUpdated": "2026-11-20"
+    },
+    {
+      "id": "novagente-solucoes",
+      "nome": "Nova Gente Especial",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AQkt%2FAvPa8OYKHM3zn1ucBKbOrZjUxwyazJ7UepojLdx%2Fu0YiZyJKels5wVAUfOf8AmUAD3CT6AfulW5zcB%2FAq0TORIUUxDnw3Ybz1M%2BAw26wJ963JcJ8B%2BMIg%2Fa3tV7x&webp=1",
+      "lastUpdated": "2026-11-09"
+    },
+    {
+      "id": "cozinha-saudavel-especial",
+      "nome": "Cozinha Saudável-Especial",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AOISHTN%2BtGNkSTvQBQUYQbhAe%2F8%2FPoXQYuPiQ6BWlQv%2BlHsNvWioNFySIma37OUFnhq5Pq%2F1J41JQYPHpIfZ%2Fe3jQmIxVMw8l35RYv1JGWyfDxp4ihOcr%2FBOE%2BFqp5xai&webp=1",
+      "lastUpdated": "2026-11-05"
+    },
+    {
+      "id": "revista-de-vinhos",
+      "nome": "Revista de Vinhos",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AhryK7IgWRZvdIbonETWrO8w%2B%2F98OYbKgWTcykkMlsVxoVOXWpA0N%2BJ5O5rqOYYOsmzLYGYEJwlAsmzU0A42IWK3WqXUyCM6EDIs%2BQnZZ8i0WR6nUK8GRjtXM3oVjaKTh&webp=1",
+      "lastUpdated": "2026-11-04"
+    },
+    {
+      "id": "jornal-das-oficinas",
+      "nome": "Jornal das Oficinas",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AoJD9mVo4VJ2MSnT8H0v7Ask4GcZt0jF4HIDiynl231Q2ijnwIx5eMuijosPa4uk3gBVzqyeL42oMKNKkyClPTB%2BFa7cBbqgcXVy2MfdaOyw17u5jEthbY40NuZTkE5F5&webp=1",
+      "lastUpdated": "2026-11-04"
+    },
+    {
+      "id": "digital-proteste",
+      "nome": "+Digital Proteste",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AvhgHtyXb8v3X0bKgS1yypne0vT1CYqLOslYx3S8Gp0u5bF%2Fqe7A3%2FJN812QMtiGiZBA06FZyn69P2z7CnCvbZXrgAIBND5WBJZdHTVFwFqdhTD0itzAVQQWQdOl4ojYD5aaHOlS2JUVkEqM2UtEK8A%3D%3D&webp=1",
+      "lastUpdated": "2026-11-03"
+    },
+    {
+      "id": "saude-actual",
+      "nome": "Saúde Actual",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3ADN8dpsV75dL%2FMOXBkRhv2W%2BygTCuffiQU%2BuIzdzebonscqr1ceqaZSR8vXjNVMMH7rm5%2BBm77R06to8Y0ugV1XXRApftHkffx%2BF84oiLx1UjkVxdwTFE20%2FXNQH9dfin&webp=1",
+      "lastUpdated": "2026-11-01"
+    },
+    {
+      "id": "revista-pos-venda",
+      "nome": "Revista Pós-Venda",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AzVjUx%2F05Nq%2FJ4PyY5Lqu4E8p1UaAcFRLZnRu2PyaEdcuYni%2BDUmXY%2FsMTAb8n692pUSRx7BJsWhBTwje69YsNprLGxdEcTPs8J4DPZ6gbZRZ9jci0zsg69BLVkNrdMjI1LG1RFSM004AGiVXwl%2BUGA%3D%3D&webp=1",
+      "lastUpdated": "2026-10-31"
+    },
+    {
+      "id": "villas-golfe-europe",
+      "nome": "Villas&Golfe Europe",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AgtavHAakCj1hXbYhTIW4ze7HULRfkckFXvqnTPUuuglwvMuNlj2CL0bB6ppsZ0zcMTIVZCCx%2FkxEWevOUPjnXiGKGbA2IsLIABOCP53KsksHucocC4Jv3H3ukpyzQfgaj%2FPDdgVN2un3cBrERsD1VA%3D%3D&webp=1",
+      "lastUpdated": "2026-10-29"
+    },
+    {
+      "id": "computador",
+      "nome": "Computador",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AYqIZQvqRt30Yjd0MfUZoALNNvOX0gYSqencQb12wnke%2F4TTIQL%2F30oJEHSnBWz3WL7faXscyD0YPgUqyQs6Nrmqup2Y9OOHJF2%2Bbs13fDXAze%2B2d4D3D%2F4uBNaUM7roP&webp=1",
+      "lastUpdated": "2026-10-29"
+    },
+    {
+      "id": "overland-portugal",
+      "nome": "Overland Portugal",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AZAnHUr7PrC1kT0tczdwNzryWgChU%2Fn3pWNjgjxx7MWVG8mcvpzucS7d6Y3AoQ0%2BMADY04VlWJGa5XjJy%2FxLDkh4dunZauPIK6s5j6gG0kGDNlz1c3m%2BN0zOGM17vI6Be6%2FHY9fYW7mnf%2FtwhBF7GIQ%3D%3D&webp=1",
+      "lastUpdated": "2026-10-26"
+    },
+    {
+      "id": "jardins",
+      "nome": "Jardins",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3A0IL2sII7gqOn4E2R%2B2kzdykKsj1fVqLDS8JFH3STAjVkGqUjU5G3gTutUERqjJTPfRoDXbU5apPHCCdkIo8vuZ%2FA5vqkJjFiNesMZ8vPs6H9En46w03IG0EF35GfofxO&webp=1",
+      "lastUpdated": "2026-10-22"
+    },
+    {
+      "id": "vogue",
+      "nome": "Vogue",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AyqPLLd2YoZyoeMkDHpuVe0dyy3rV95Go07%2Fz%2BS2l2hp3l6pirB%2BIQUHWLS9tz17owU6vs1yFBBv8e7N3H%2FJ6BdMIKXsP9DFiW8iettFHBxsOkKISrXSsqfIuQTQWMFgX&webp=1",
+      "lastUpdated": "2026-10-21"
+    },
+    {
+      "id": "industria-e-ambiente",
+      "nome": "Indústria e Ambiente ",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3A2X7221scqQP2alMbED%2B7pIBpmW5Ngl20eH4LWdvvGx6SbeNdo9wELgxPERIpj1jpQ%2BAEPHMnxbUA3lcy6hiofFNq7Nzl08wgzEgvrPXpM3anS8sl09W5Lz4li28Dwh1x&webp=1",
+      "lastUpdated": "2026-10-21"
+    },
+    {
+      "id": "historia-jn",
+      "nome": "JN História",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AXZF6ayw%2BqMKDKsO6SPEZUF6QU69z8H69MmSNJwSD5b8drSX5La8AQTkqfEaF5iBeWq9c63P1BjtwryXFrVXmqEkGJnsjsoaUnyVxN9OPfJvEpSMD3di%2Bods5xEPPaZS8iF5YWCFwEfSf5lvVi5KGPg%3D%3D&webp=1",
+      "lastUpdated": "2026-10-20"
+    },
+    {
+      "id": "construcao-magazine",
+      "nome": "Construção Magazine",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AfBLLwC9nUF7qoCgFS%2FTw2mO7kwneUsxezKkRDcyR%2B0UWgxrYlPAqgdPM7xegmzLwiG4fiwKPy%2F4xztHGkfiKgaUHDo%2FSJIFIKHIDMuqrNj2MPajRv1tD229MHMnuX23l&webp=1",
+      "lastUpdated": "2026-10-20"
+    },
+    {
+      "id": "men-s-health",
+      "nome": "Men's Health",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AbzJ0xb3b3ObMyTkc72QluuJpBAMII8rH3MTgbBaDMOOJLKe9rHIllZcS1zmOxAyYa5%2BVPx3DLPNitRva0%2BUZwciaP7KKCOL%2Fy8YvLfi%2Bn%2FUY8K7MBFfAtWjc3yoTK2Hf&webp=1",
+      "lastUpdated": "2026-10-19"
+    },
+    {
+      "id": "caras",
+      "nome": "Caras",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AwoQGlCJ1oo3FUhrKpuetMRTUqkYK7MkR5fqOo0p%2BW%2Fg08RU%2FPNTq9avr771A%2FdgDFQQDGnn1CcOTvWx2hwdCNJNksChu7Pd9NJRYq127tGoL95YID02w4uFUJrr82AjD&webp=1",
+      "lastUpdated": "2026-10-12"
+    },
+    {
+      "id": "across-travel-e-safaris",
+      "nome": "Travel & Safaris",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Ax1afUpZadmx4gQQcVByJLMK%2FIdl1mecjkCvrCmF5jXR72875q1xSifY%2BxHNn3%2FrmbvsooKSumtmpPKgm08UHdhBPk2LGMvm7GEdo9go7hUa%2BMAoAnCeED7vWvVzyEzLX&webp=1",
+      "lastUpdated": "2026-10-08"
+    },
+    {
+      "id": "mobiliario-em-noticia",
+      "nome": "Mobiliário em Notícia",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AOtEqiebaCTnbzeAD83CFy8FcrnZbtVTt8QQ6MLXuDmswVMhQqK0KFtz5FaE1HBBhDWSFiq0kzuK9J%2B8nCMpYhPO3lq2P1TFuO%2BkAuaAXogqNpibzytI2q%2FYg4as%2F9fIr&webp=1",
+      "lastUpdated": "2026-09-16"
+    },
+    {
+      "id": "women-s-health",
+      "nome": "Women’s Health",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AYOJ99ZiQBDAUk66nYKP8R5STxjwqdtR9GiqYcP%2FpLsxXqBXxCdftTdsi6G2HCOpeHg%2FZ%2BzuQhvlT3rk5udiTrxXr%2FYOlo2x77sIbrw%2F0IfP3sV4drtTsn5DOFWUo304y&webp=1",
+      "lastUpdated": "2026-09-16"
+    },
+    {
+      "id": "saber-viver",
+      "nome": "Saber Viver",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AY1u%2Fag0kvlAAYxWCds4T2m%2FiXL87R1BwwPyBR%2BYry8SrvWo2P13hmO823A6uwlk3KdLMvyDCKOhcc6y5lFMkGli8SeQk4ly9krWUciIes6ZJ%2BnP7%2F5hnjgq2DhqFs6ot&webp=1",
+      "lastUpdated": "2026-09-07"
+    },
+    {
+      "id": "grandes-escolhas",
+      "nome": "Grandes Escolhas",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AV4vN%2FPdYCUYNQfdhSXLJkvNa3Q3YeBlbzeSS6a7kahzPYvUyVv12uinMf6KOaRzCs9FT%2B1kkb%2FVcqhus%2B8532gtHnJNZXJqbyQ15p0TNc1Yrb%2BSsIIEmpMPOWEkydBFT8l1AxBi40V4f5Oylt4pFfw%3D%3D&webp=1",
+      "lastUpdated": "2026-09-07"
+    },
+    {
+      "id": "revista-mais-alentejo",
+      "nome": "Revista Mais Alentejo",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3ArImMXy2VM6j4dcuJcAv768UKaWX7vTgijfKXBCR2Eujkv57lkm3giRteXzMKr2R6p8%2BpKa5H1iBE6hWeWhQnSNUHffGOqoQs58WaGBBYuudh9h86guE%2Bey3ba5qdRf6y&webp=1",
+      "lastUpdated": "2026-09-07"
+    },
+    {
+      "id": "sabe-bem",
+      "nome": "Sabe Bem",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AJHEs4BLosZThveVzX%2B6J5rQJODkuJOITkQhSPYSDMCayytMgylKhItR3s%2BsiLqXYoXbKzrKUxKcDgGZyzP4JGBNDTRuV0Ls0f%2F70mlvLhJx6Ww8n56IShlxXG3BFqU0x&webp=1",
+      "lastUpdated": "2026-09-07"
+    },
+    {
+      "id": "turbo",
+      "nome": "Turbo",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AnQQwha59m%2FFWt7g8vQNuU7cBTKSTGfaFp4qUb%2B9A%2BrT4G8QBIb5SfwPOm1qiDJckUSk0KIm1iif1xOkftF%2FRtOKdpsJjYPkQfUWNFmWHp4RAmJlEGSVQdKDuWcHGYHgO&webp=1",
+      "lastUpdated": "2026-09-04"
+    },
+    {
+      "id": "timeout-edicao-porto",
+      "nome": "Time Out | Portugal",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3ASYS6uRZf540c6es%2B%2F1FXX1wLOMo7OzWoW6EQervYiZOFtGR4exUlXIljtKKLxaFIZJSM%2FjfR%2BHkMnFRRsZLTkSVc%2Bgzp7k199Kaoq%2FlIdkjc6ZZlF5OJ4u4wuKlky9LN&webp=1",
+      "lastUpdated": "2026-09-03"
+    },
+    {
+      "id": "e-auto",
+      "nome": "e-Auto",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AfwKbkTSKK7PDJ6d0CATb5kEsdHHzrjbj3GxsQs4YxM8swAyL6ILnrm%2FCX8RZ1BXAFqijrgtmbMS%2BCgB%2FQ4wxcl4w4LLgm1Udd3cOCxWMig7AfDzjXttrGL3a6K2EM4q3uHn5%2F%2FctrTHU5tkCL8kEYw%3D%3D&webp=1",
+      "lastUpdated": "2026-08-27"
+    },
+    {
+      "id": "paixao-revista",
+      "nome": "Paixão pelo Vinho",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3ADjrZDrxrCdnNESDfGRF9vlJFCoqOT4AeSdIt1h%2FHowkDG%2BzGdjJ4Gy1yBNOv%2Fxf1McSzoNMdSDgQKNfubQP8JlgxXaJF0G6w%2Fdec9qMIG0CZ8IqBYNLzvvVaMATO57WZVYoQtngsRJlZTtxdw58Waw%3D%3D&webp=1",
+      "lastUpdated": "2026-08-18"
+    },
+    {
+      "id": "do-papel",
+      "nome": "Do papel",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3APWZhxUxCnDenl%2BRsmEKmVqdUwO%2F%2F8u68O4mcACXZmtckImlZSQqvAODjyUbyCBzkiOdKyiZQvIQ4TrOPrR8P4r7mc4SGoWFgKTsau38MX0yh4eWqkzdKoPI7JJdvTGPe&webp=1",
+      "lastUpdated": "2026-08-12"
+    },
+    {
+      "id": "cozinha-maravilha",
+      "nome": "Cozinha Maravilha",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AjY7lo1II0BZqXE1i%2FZcEYVcGCmLbTHJZnMW%2BW%2BXfUJfevC5y4hH9O74Xi0SrQCjLn%2F0aU9XCyT0R5z2llmN9vYo0hu3AAXEpesrbnJgTQ8dgnv0gIZdg42LzAvLUlrrm&webp=1",
+      "lastUpdated": "2026-07-28"
+    },
+    {
+      "id": "teleculinaria-especial-bolos-doces",
+      "nome": "Teleculinária - Paleo e Low Carb",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3APvw1VzBXF2eTxWHVjSGH8owkzJG%2FInAqqCGztP8h2spdmCgX3%2FVhmtuw48PjtpHN6FhIQi%2BTt8vCZcBo4eeE2NbgbIqJwoTswUb5SzCqpcoyjbPNBdtXC6wEERMOBAOOCkRNkHInXphll40GDv6Pag%3D%3D&webp=1",
+      "lastUpdated": "2026-07-28"
+    },
+    {
+      "id": "casas-de-portugal",
+      "nome": "Casas de Portugal",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Aj80Knpo%2BardKAu12Tdua7c3u8Gvp7Th2SWZb6GtHHQHVpx9TOb5Z15Cy47J9JF5GPML9WYdVuXcCVQoDd97cFHqIm6ArzNedkW9ciYIpSSAOok5PFM1Hw0HIkFTeWQG4&webp=1",
+      "lastUpdated": "2026-07-27"
+    },
+    {
+      "id": "da-a-mao-a-floresta",
+      "nome": "Dá a Mão à Floresta",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3ABTU3GMrwZagRWwa29EInqKaydu8E60uMekxyN3imLmNnqLJbhe5bdUsKC3BP6ASHd1QvKm47jjlbgpHF5oU0Hrb%2FZ7XRv7CTTZr4UIig9Oe%2FhcNWAP1E55LfYfAsa8Xxf%2B2cHgl820ahAIhkvzBErg%3D%3D&webp=1",
+      "lastUpdated": "2026-07-27"
+    },
+    {
+      "id": "automotive",
+      "nome": "Automotive",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3A38AOKWRP5LEUdB%2BlJVF2aBc8T6nQ39NIMeouS9H%2FhVliy724n0i9vP6A%2FYJNJzc3RPScjXZYwfpIt9fL1TzwxmyNAfoNakuCvMilD%2FIZ4zR2qtekzFPwt2z5xWCchpmO&webp=1",
+      "lastUpdated": "2026-07-27"
+    },
+    {
+      "id": "informatica-facil",
+      "nome": "Informática Fácil",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AHs63Uzj4tJXvtFQKkQgYl428JiU%2Bh5QLoIMUXmSTaDLzd7Gw8%2FLemtajGTUfhs2XGH9lqMLdbJPida67cjn4c%2FQhF%2F1orV4U82BbkuZjmleud6JrZ%2BlHmkqs9pfZnKFr&webp=1",
+      "lastUpdated": "2026-07-16"
+    },
+    {
+      "id": "casas-de-portugal-urbana",
+      "nome": "Revista Urbana",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AOd%2FHHsiDlsjmiqFd5V2nmlOaUK10GUxrvSWtpvFwky6V5yziVa0tCgfAk2dAg3O8xXMclcx9XC6%2BsJwFnmOXPVu%2FcyT49gDLjBnKqZLyaX9hdtA4wu53kcjy5sslIT42&webp=1",
+      "lastUpdated": "2026-07-13"
+    },
+    {
+      "id": "observador-lifestyle",
+      "nome": "Observador Lifestyle",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Ac4%2FPVKCeolBeO5fVloyn6CMYaez806DmseXb6Nkz16g0qyJ8x5mXT3dSVfDbVHwcrfTpLe7sUzpjK5LZ2oj1SayhM1EMf2qSxTDSIDRhtu8FKfHrycV7LG4%2BIhu8gXVWMB3OvjoPZbR7CM%2BsQ5F3VQ%3D%3D&webp=1",
+      "lastUpdated": "2026-07-07"
+    },
+    {
+      "id": "inter-magazine",
+      "nome": "Manja",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Ayh9Ccq78pUu%2BjdAO1jfiM9J3WpQLh2onsY3axioZEi9%2BClKm2hAVdltVecPI0R50VClhKAqGz8EGtP%2BAuyya7b%2BOQtpUpSwlpi0cb5jiS0xyOpV%2FM2C4qsLTezHK9O1k&webp=1",
+      "lastUpdated": "2026-07-02"
+    },
+    {
+      "id": "veggie",
+      "nome": "Teleculinária - Veggie",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AZWv6J8ihalEg%2F2OvDcBZKF%2Borrym3jx6jmPzwgbhn53J6nSLvEnl%2BhZSaU3%2FaLbmopfI%2BhAZizQNSCNI4Nz4xiJxrri2wueoC8vMBiwML6L78w%2FQ9Q7zKXqIpRNzhjKQv8WIMPfo5E%2BXg10V0DOZ7A%3D%3D&webp=1",
+      "lastUpdated": "2026-06-30"
+    },
+    {
+      "id": "lux-especial-moda",
+      "nome": "Lux MODA E BELEZA ",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AE3omSOWBAwe9VxB2DE6ecADOy0SedjTqRTI0nQeUyTNaZknwt8CYH%2BIekx5mc3bBegiALdBVryqXrLM1e%2Ba72Iy4xAebr4jJJPplvom4WLa7EagUIn%2FmdgAhSSQ%2B9cK%2FV139064upkbOCpHrLDu8VA%3D%3D&webp=1",
+      "lastUpdated": "2026-06-25"
+    },
+    {
+      "id": "teleculinaria-gold",
+      "nome": "Teleculinária Gold",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AeQup4p0mqojUF9FtcASpaDn3DEOQl4juIYT6ST6znZmXhU4%2FoBJ5z%2B635tl6rNg4bpWS8sV6p4JTK6wzFY%2FXhO217m5o%2Fxu0DqmZM8OhFO9%2BnP7i7yuAVBSaMdrR7dKF&webp=1",
+      "lastUpdated": "2026-06-01"
+    },
+    {
+      "id": "topos-classicos",
+      "nome": "Topos & Clássicos",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Ati%2BY%2FES%2FFz60pc3tNNxcc2Pyf3HibprDdblGwMbueyeFoH41SWhtFOqiK62y6oGAFiL%2FcNVtoIna%2FZe7QIn7A%2B%2FRcQyi%2FTAgNKfg8eVIgwHloOPAXesXdErz95CLN2kP&webp=1",
+      "lastUpdated": "2026-05-13"
+    },
+    {
+      "id": "motociclismo",
+      "nome": "Motociclismo",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3ABMrK7X6mHxBtCdgNp%2FSdPAMEye6y3PGbXbapf1Vhq0FbW%2ByU2K3GkXgPh%2FtnldOvKOET3ygyi2TLO1LTBYU9UOreM%2BmysV9t1ujoibn6Yzs0Yd3Cd%2FxtDq8UBVbJXJff&webp=1",
+      "lastUpdated": "2026-05-11"
+    },
+    {
+      "id": "revista-gerador",
+      "nome": "Revista Gerador",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3A2bSMYVpk9DP%2FG0NANcaA03SVmsBRQ0P%2BL0pxMXNEzCEGp0iSnxLKM1432aWlY9%2FgWD8hiYl5LLnpGU4XMjF4zU57EiyV9oOi0ttLIsdK7z5gOCw%2F1o7OoAOc7K8%2FLoGCaN1eFJnGckZoajkq1EuwAQ%3D%3D&webp=1",
+      "lastUpdated": "2026-05-10"
+    },
+    {
+      "id": "anuario-nautico",
+      "nome": "Anuário Náutico",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Ah1bIiH3PV0f3UOyje8qeflTTONR14%2BIudKhkiVPZ8DjVg4dA%2FwZgb36shlBXS4OdNWd7fpaw6faqcEBLdGXEKBUHGBGeSqVIUW92RU%2F18mjcBa1SF8hwe2Dp%2BHcK2omV&webp=1",
+      "lastUpdated": "2026-05-05"
+    },
+    {
+      "id": "a-magazine",
+      "nome": "A MAGAZINE",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AKmweFHZu0pnEuKS%2FbKT1U7DaCIIjWldIVxZ0TssGI8KFgrMeQWbud7f%2F0LBzu6LzaIU8ihYVnqitQlIcQXAauyVzab%2F5O%2FB4kNVLeck6UpUbySlSuW5fBIQniy9YHrNlDLDJww9U4%2FCPLFtTaEsUaA%3D%3D&webp=1",
+      "lastUpdated": "2026-05-01"
+    },
+    {
+      "id": "motojornal",
+      "nome": "Motojornal",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AseTEDEf43OOKnbaLyf%2BtZl111PBGXsYiAjcNJAOPBYgGQsZBDQmLm6%2BambOkbBigRZRKZdyXiD7lH6958rNWEY%2B10cKTxbEO%2B2OAfQYqK5DMdmZ97kiazYQ1g%2BRun9aB&webp=1",
+      "lastUpdated": "2026-05-01"
+    },
+    {
+      "id": "hoteis-de-campo",
+      "nome": "Hotéis de Campo",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3ArlRogvAr64db3OMIh8BhbUNv7KBZR7b%2BOECRO8CROfEsl2pOvoLXP%2BxJtqXHYm7azlvS7gIkEq%2BluCworxCsaZTLZBL7ss6aS3MIRqd5OILgPzM%2FZnoOr8uTU6Fi5MNC1qRJkG6MXDLHyH9eaKoYMg%3D%3D&webp=1",
+      "lastUpdated": "2026-04-28"
+    },
+    {
+      "id": "teleculinaria-receitas",
+      "nome": "Teleculinária Especiais",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3A3e7cUiEzIxWovrdOhap1KlKbpnEKsMdUd7lcNsUJILX5RZCZTUQCQPGkH7VYouuPvuVvGjL6iMLQsNUH%2F8%2BVb8QugSkmqXMyWSKsf49XhcN%2FYw9rax9%2Fd1RvzrKovbWrJlXk4%2FtYo1izZXILEIK1Lg%3D%3D&webp=1",
+      "lastUpdated": "2026-04-27"
+    },
+    {
+      "id": "robotica",
+      "nome": "Robótica",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AIZ7xQ878J9nowE1bpgmv%2F9I%2BbwAp%2BTBpIFUZ%2Fks9bBxbAhl9ptX8%2FHd0LLVPgSpEb2caUNQ4GE20dV7e%2BiksFkH8bW1v2RmV2N2FS7zlQ4qCC1PQZL0FMs4kjGJ2polo&webp=1",
+      "lastUpdated": "2026-04-25"
+    },
+    {
+      "id": "revista-elevare",
+      "nome": "Revista ELEVARE",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AM%2F5SpWehAu4cpuBrJSXUQ21utJvNsx4YrJQFBMOAJ6R8HnkbzL%2BhXHmr5PPN0fToMwoQIU9UBTWeccSG%2BwEoRVpcfUFBvOD%2FVHYBKpaqvkCeA8abrSJiNj5LKpuc1f7q&webp=1",
+      "lastUpdated": "2026-04-25"
+    },
+    {
+      "id": "revista-pos-venda-pesados",
+      "nome": "Revista Pós-Venda Pesados",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3ACpg%2BebjvGi14qM2D7rjAlsD5wAsycibis4n8l7rPTtRw%2FwZCyMiqZLAHNLvmILYtvF67S%2BghB0wdE5xvVyq6Bd2snHyA7Nj2WAyEOnT7ksg6BlAfExZowgzd4lWD%2FRjRTnoxqK8D8kW8RMFLpKbCmA%3D%3D&webp=1",
+      "lastUpdated": "2026-04-16"
+    },
+    {
+      "id": "estrelas-e-ouricos",
+      "nome": "Estrelas e Ouriços",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3ANuXiBdqQSMXPasUuLRxL1%2Fdt7ysbum63NZo1aeqrVto1pj8TgtSKzbIlKxBdR8cbNqlkE3znfY5lbVhHTIJDExggp0Oszfaid4VjXpqg9VA7sCr%2Ba5AP%2Fmvrp%2FeIOY53%2FPORGGOFGVATI92LbMbA1A%3D%3D&webp=1",
+      "lastUpdated": "2026-04-01"
+    },
+    {
+      "id": "caras-viagens",
+      "nome": "CARAS Viagens",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AzEpElbpM8YVpjBVJscw%2FWzMt0rGv5k8T7yGz18phUsN114zP82aHXqhZd8a%2BVRW6V4wrwpRV4reTtr1p%2FzkmM6zIcXMG4ipd0E9NKlqypKYJ5%2FVzVe8M%2BNfyEi1crAOO9lg2HTmyJ%2FPEA9pp9hYTGg%3D%3D&webp=1",
+      "lastUpdated": "2026-03-25"
+    },
+    {
+      "id": "motor-classico",
+      "nome": "Motor Clássico",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Aw732bn%2BlQlyPLkRfNFIG5fl%2B%2B87lw1AnmP%2BhDfDiBje8VJWe7cMBUw0Q70Npfyq6kWV%2BYdtZgpowBZwIdLxMKc42FmUIkHwR3iO7%2FMMfIbqKk8P2hIx9wjKDQX5RnzGp&webp=1",
+      "lastUpdated": "2026-03-17"
+    },
+    {
+      "id": "umbigo-magazine",
+      "nome": "Umbigo Magazine",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AH5Qgyn7jujDpVjzGm9E6frY52eTCv2tSgN55lgZSST6iisX650JrHRmdSm4mf2K2EKgYkuL22kudeoqHgrjRVRTb%2Bq7wQxAxlGStS6o%2Bp8x8n9X6lVQhuNGVoympsv2h&webp=1",
+      "lastUpdated": "2026-03-05"
+    },
+    {
+      "id": "saude-oral",
+      "nome": "Saúde Oral",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3A7fBA0UMFIIwq1KNBaZOHAxa5316nfNI%2FrTrnH04dMXOXLQ5S1fxcUqnU2tE6WS1yJdQEVGq7M52WkO9rYFosfzxFNM8AgOawsdcFI5E5IYInMG0%2Fekz1ufT%2FK%2BEzmceq&webp=1",
+      "lastUpdated": "2026-02-11"
+    },
+    {
+      "id": "timeout-edicao-lisboa",
+      "nome": "Time Out | Lisboa",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AzxBxVj%2BTK4PXjVei%2BzBHHLlBQqaA22dquVMI4xn11ValCt6BmFsT495QNXIzRr5%2FhAv3mY0G3Sh%2BhZG8JFAd%2F12wBEcZDBSPOuHSl%2B4Luh%2BrEZacXoH86DSzOsmr%2BdiW&webp=1",
+      "lastUpdated": "2026-02-05"
+    },
+    {
+      "id": "noivas-de-portugal",
+      "nome": "Noivas de Portugal",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3A60lD%2B26v1JWoGsRQ5zff5lRu9st%2BXXbB1fcCMrVwdVYOY8IiQKTYCpgyVyHW%2F8z%2FaHhNmowLTcJWIWoRA23oM3KmfFacWUWGy07bOZve1PsaOSwd1dOUMuidRCzYB7pJ&webp=1",
+      "lastUpdated": "2026-01-27"
+    },
+    {
+      "id": "i-love-brides",
+      "nome": "I Love Brides",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3Afooz3PLsvr%2B%2FkX22KxY43eXlgVzHt0X0fu%2Fj61kq3OvyhxmpkXGTEhD4ZN6QWBKJnXVbmyuSztxxc%2BawhoJAI70GQeeNrA4ynR7DuqWwRvVv8%2FIe06HWR4n5C43a3ZGGv%2B3mAFg7WZai8TNO%2FPE3pA%3D%3D&webp=1",
+      "lastUpdated": "2026-01-02"
+    },
+    {
+      "id": "tecnohospital",
+      "nome": "Tecno Hospital",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AXHwtvUBH250%2Fg%2BKWZRtVf%2B93ucmJulKGeLmmuJBP%2FD3ISVlJIMT9JxzExjysZ0nm8JAxn9AUnxyEZnrl%2F%2FlQcc2g7Kk1rsYKGu%2FqSOU4i0RRplKteh3zwVgAd0nqGImp&webp=1",
+      "lastUpdated": "2025-11-05"
+    },
+    {
+      "id": "dream-news",
+      "nome": "Dream News",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3A2TfgceBkhCynE7hdDMk7OMwQ%2FQPAsYk9KJbwCMncZNy%2F0nSPShigcCURhxB2hyqvjc0TPHRR5IVnkXB%2BmHkZpSo9kXVcAT0vW3bc9K8ORKT6rDYcQ6WbliZsUMIHEL70Fq%2F6vXthVQ9bx77xVNP2uA%3D%3D&webp=1",
+      "lastUpdated": "2025-10-13"
+    },
+    {
+      "id": "auto-compra-e-venda",
+      "nome": "Auto Compra e Venda",
+      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3ACacGk8Byrgtm1ikFEg6CdltXJdwhgZ78v9SqoGF45pj4ov8Ne6SeDT1LH0qygZd2Bd9BtxIVPKY0juCoBZ%2Ba6534JYDGrLWUHyK%2BldxDR8%2BjuJ48QBouFh4PmVHEw96b&webp=1",
+      "lastUpdated": "2022-12-20"
+    }
+  ],
   "Internacional": [
     {
       "id": "el-pais",
