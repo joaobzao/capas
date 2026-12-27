@@ -7,6 +7,7 @@
 "category_economy" = "Economy & Management";
 "category_regional" = "Regional";
 "category_international" = "International";
+"category_magazines" = "Magazines";
 
 /* International announcement */
 "announce_intl_badge" = "NEW";

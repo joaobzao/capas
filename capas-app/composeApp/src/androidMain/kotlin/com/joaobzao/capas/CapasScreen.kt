@@ -66,7 +66,8 @@ enum class CapasCategory(val labelResId: Int) {
     SPORT(R.string.category_sport),
     ECONOMY(R.string.category_economy),
     REGIONAL(R.string.category_regional),
-    INTERNATIONAL(R.string.category_international)
+    INTERNATIONAL(R.string.category_international),
+    MAGAZINES(R.string.category_magazines)
 }
 
 data class ItemInfo(val position: Offset, val size: DpSize)
@@ -307,6 +308,7 @@ fun CapasScreen(
                                 CapasCategory.ECONOMY -> capasResponse.economyNewspapers
                                 CapasCategory.REGIONAL -> capasResponse.regionalNewspapers
                                 CapasCategory.INTERNATIONAL -> capasResponse.internationalNewspapers
+                                CapasCategory.MAGAZINES -> capasResponse.magazines
                             }
 
                     val filteredCapas = capasForCategory.matching(searchQuery)

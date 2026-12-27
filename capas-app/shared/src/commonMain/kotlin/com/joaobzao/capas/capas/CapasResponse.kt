@@ -14,8 +14,14 @@ data class CapasResponse(
     @SerialName("Regionais")
     val regionalNewspapers: List<Capa> = emptyList(),
     @SerialName("Internacional")
-    val internationalNewspapers: List<Capa> = emptyList()
-)
+    val internationalNewspapers: List<Capa> = emptyList(),
+    @SerialName("Revistas")
+    val magazines: List<Capa> = emptyList()
+) {
+    /** Todas as capas, pela ordem das secções na app. */
+    fun allCapas(): List<Capa> = mainNewspapers + sportNewspapers + economyNewspapers +
+            regionalNewspapers + internationalNewspapers + magazines
+}
 
 @Serializable
 data class Capa(

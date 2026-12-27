@@ -30,14 +30,16 @@ interface CapasRepository {
 
 class CapasRepositoryImpl(
     private val api: Api,
-    private val settings: Settings
+    private val settings: Settings,
+    // Substituível nos testes: o Crashlytics não arranca fora de um dispositivo.
+    private val breadcrumb: (String) -> Unit = ::logBreadcrumb
 ) : CapasRepository {
 
     private val KEY = "allowed_capas"
     private val FAVORITES_KEY = "favorite_capas"
     private val ONBOARDING_KEY = "onboarding_completed"
     private val REGIONAIS_INIT_KEY = "regionais_initialized"
-    private val INTERNACIONAL_INIT_KEY = "internacional_initialized"
+    private val OFFERED_KEY = "offered_capas"
     private val ALL_SECTIONS_RESYNC_KEY = "all_sections_resynced_sapo"
     private val INTERNATIONAL_ANNOUNCEMENT_SEEN_KEY = "international_announcement_seen"
     private var lastCapas: CapasResponse? = null
@@ -66,7 +68,7 @@ class CapasRepositoryImpl(
     }
 
     override suspend fun getCapas(): Flow<NetworkResult<CapasResponse>> = flow {
-        logBreadcrumb("api: capas fetch start")
+        breadcrumb("api: capas fetch start")
         api.fetchCapas().collect { result ->
             if (result is NetworkResult.Success && result.data != null) {
                 lastCapas = result.data
@@ -75,14 +77,8 @@ class CapasRepositoryImpl(
 
                 // primeira vez: inicializa todos os ids
                 if (allowedIds.isEmpty()) {
-                    val allIds = capas.mainNewspapers.map { it.id } +
-                            capas.sportNewspapers.map { it.id } +
-                            capas.economyNewspapers.map { it.id } +
-                            capas.regionalNewspapers.map { it.id } +
-                            capas.internationalNewspapers.map { it.id }
-                    setAllowedIds(allIds)
+                    setAllowedIds(capas.allCapas().map { it.id })
                     settings.putBoolean(REGIONAIS_INIT_KEY, true)
-                    settings.putBoolean(INTERNACIONAL_INIT_KEY, true)
                     // Instalação nova: já inicializa com todas as capas do SAPO,
                     // por isso a migração SAPO não tem nada a acrescentar.
                     settings.putBoolean(ALL_SECTIONS_RESYNC_KEY, true)
@@ -95,17 +91,6 @@ class CapasRepositoryImpl(
                         setAllowedIds(newAllowed)
                         settings.putBoolean(REGIONAIS_INIT_KEY, true)
                     }
-                    // Migração: adicionar IDs internacionais que ainda não estejam em allowedIds
-                    if (capas.internationalNewspapers.isNotEmpty()) {
-                        val internationalIds = capas.internationalNewspapers.map { it.id }
-                        val currentAllowed = getAllowedIds()
-                        val missingIds = internationalIds.filter { it !in currentAllowed }
-                        if (missingIds.isNotEmpty()) {
-                            setAllowedIds(currentAllowed + missingIds)
-                        }
-                        settings.putBoolean(INTERNACIONAL_INIT_KEY, true)
-                    }
-
                     // Migração SAPO: a fonte das capas passou de vercapas para
                     // SAPO, que traz muitos mais jornais. Uma única vez, acrescentar
                     // ao fim os ids novos (preservando a ordem já guardada pelo
@@ -122,6 +107,8 @@ class CapasRepositoryImpl(
                     }
                 }
 
+                offerNewIds((capas.internationalNewspapers + capas.magazines).map { it.id })
+
                 val currentAllowed = getAllowedIds() // Now a List
                 
                 // Helper to sort a list of Capas based on index in currentAllowed
@@ -135,20 +122,33 @@ class CapasRepositoryImpl(
                     sportNewspapers = sortCapas(capas.sportNewspapers),
                     economyNewspapers = sortCapas(capas.economyNewspapers),
                     regionalNewspapers = sortCapas(capas.regionalNewspapers),
-                    internationalNewspapers = sortCapas(capas.internationalNewspapers)
+                    internationalNewspapers = sortCapas(capas.internationalNewspapers),
+                    magazines = sortCapas(capas.magazines)
                 )
 
-                val total = filtered.mainNewspapers.size +
-                        filtered.sportNewspapers.size +
-                        filtered.economyNewspapers.size +
-                        filtered.regionalNewspapers.size
-                logBreadcrumb("api: capas fetch ok, count=$total")
+                val total = filtered.allCapas().size
+                breadcrumb("api: capas fetch ok, count=$total")
                 emit(NetworkResult.Success(filtered))
             } else {
-                logBreadcrumb("api: capas fetch ${result::class.simpleName}")
+                breadcrumb("api: capas fetch ${result::class.simpleName}")
                 emit(result)
             }
         }
+    }
+
+    /**
+     * Acrescenta aos permitidos os ids que este utilizador ainda não tinha
+     * recebido, e regista-os. Um id já oferecido e que não esteja nos permitidos
+     * foi removido pelo utilizador, por isso não volta. Um simples "já
+     * inicializado" não servia: estas secções são best-effort, e um título em
+     * falta no primeiro dia ficaria escondido para sempre.
+     */
+    private fun offerNewIds(ids: List<String>) {
+        val offered = settings.getString(OFFERED_KEY, "").split(",").filter { it.isNotEmpty() }
+        val newIds = ids.filter { it !in offered }.distinct()
+        if (newIds.isEmpty()) return
+        setAllowedIds(mergeNewAllowedIds(getAllowedIds(), newIds))
+        settings[OFFERED_KEY] = (offered + newIds).joinToString(",")
     }
 
     override fun removeId(id: String) {
@@ -217,7 +217,7 @@ class CapasRepositoryImpl(
     override fun getRemovedCapas(): List<Capa> {
         val allowed = getAllowedIds()
         val capas = lastCapas ?: return emptyList()
-        return (capas.mainNewspapers + capas.sportNewspapers + capas.economyNewspapers + capas.regionalNewspapers + capas.internationalNewspapers)
+        return capas.allCapas()
             .filterNot { it.id in allowed }
     }
 
@@ -258,7 +258,7 @@ class CapasRepositoryImpl(
     override fun getFavoriteCapas(): List<Capa> {
         val favoriteIds = getFavoriteIds()
         val capas = lastCapas ?: return emptyList()
-        return (capas.mainNewspapers + capas.sportNewspapers + capas.economyNewspapers + capas.regionalNewspapers + capas.internationalNewspapers)
+        return capas.allCapas()
             .filter { it.id in favoriteIds }
             .sortedBy { favoriteIds.indexOf(it.id) }
     }

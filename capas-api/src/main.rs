@@ -132,12 +132,11 @@ fn parse_sapo_section(body: &str) -> Vec<Capa> {
     capas
 }
 
-// Secções portuguesas sem uma única capa. O Internacional fica de fora: vem de
-// fontes de terceiros e é best-effort, não deve bloquear a publicação.
+// Secções obrigatórias sem uma única capa (ver SECCOES_OPCIONAIS).
 fn seccoes_vazias(resultado: &IndexMap<String, Vec<Capa>>) -> Vec<&str> {
     resultado
         .iter()
-        .filter(|(secao, capas)| secao.as_str() != "Internacional" && capas.is_empty())
+        .filter(|(secao, capas)| !SECCOES_OPCIONAIS.contains(&secao.as_str()) && capas.is_empty())
         .map(|(secao, _)| secao.as_str())
         .collect()
 }
@@ -185,6 +184,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         sleep(Duration::from_millis(300));
     }
 
+    // 5a. Revistas, também do SAPO. Ao contrário dos jornais, uma falha aqui não
+    //     aborta o run: publica-se sem a secção.
+    match fetch_sapo_section(&client, "revistas") {
+        Ok(capas) if !capas.is_empty() => {
+            let capas = sem_repetidas(capas, &resultado);
+            resultado.insert(REVISTAS.to_string(), capas);
+        }
+        Ok(_) => eprintln!("⚠️  Revistas: página sem capas, a publicar sem a secção"),
+        Err(e) => eprintln!("⚠️  Revistas: {} — a publicar sem a secção", e),
+    }
+
     // 5b. O SAPO guarda alguns jornais estrangeiros em resolução muito baixa.
     //     Onde existir a mesma capa em alta resolução nas fontes do Internacional,
     //     trocar. Best-effort: nunca falha o run nem esvazia uma secção.
@@ -192,6 +202,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // 5c. Capas em que o SAPO está atrasado: usar o vercapas se tiver mais recente.
     atualizar_com_vercapas(&client, &mut resultado);
+
+    // 5d. Só depois do vercapas é que as datas das revistas são definitivas.
+    if let Some(revistas) = resultado.get_mut(REVISTAS) {
+        ordenar_mais_recentes_primeiro(revistas);
+        println!("📚 Revistas: {} títulos", revistas.len());
+    }
 
     // 6. Buscar capas internacionais (frontpages.com / giornalone.it em alta
     //    resolução, kiosko.net como fallback para os jornais não disponíveis)
@@ -299,6 +315,24 @@ fn melhor_data(alternativa: &str, sapo: &str) -> bool {
     alternativa >= sapo
 }
 
+const REVISTAS: &str = "Revistas";
+
+// Secções best-effort: a falta delas não impede a publicação dos jornais.
+const SECCOES_OPCIONAIS: [&str; 2] = ["Internacional", REVISTAS];
+
+// A app indexa por id: um título não pode aparecer em duas secções.
+fn sem_repetidas(capas: Vec<Capa>, resultado: &IndexMap<String, Vec<Capa>>) -> Vec<Capa> {
+    capas
+        .into_iter()
+        .filter(|c| !resultado.values().flatten().any(|outra| outra.id == c.id))
+        .collect()
+}
+
+// Ordenação estável; datas em YYYY-MM-DD comparam-se lexicograficamente.
+fn ordenar_mais_recentes_primeiro(capas: &mut [Capa]) {
+    capas.sort_by(|a, b| b.last_updated.cmp(&a.last_updated));
+}
+
 const VERCAPAS: &str = "https://www.vercapas.com";
 
 // Slug do vercapas → id canónico. Só publicações verificadas como sendo a mesma.
@@ -311,6 +345,8 @@ fn vercapas_id(slug: &str) -> String {
         "jornal-proenca" => "jornal-de-proenca".to_string(),
         "jornal-o-ericeira" => "o-ericeira".to_string(),
         "traco-arquitectura-e-design" => "traco-arquitectura-e-design-inactive".to_string(),
+        "caca-e-caes-de-caca" => "caca-caes-de-caca".to_string(),
+        "tv-revista-cm" => "boa-onda-cm".to_string(),
         outro => canonical_id(outro),
     }
 }
@@ -769,5 +805,51 @@ mod tests {
         // Data futura é erro da fonte; data do SAPO desconhecida não se compara.
         assert!(!vercapas_mais_recente("2027-12-23", "2026-12-26", hoje));
         assert!(!vercapas_mais_recente("2026-12-23", "", hoje));
+    }
+
+    fn capa(id: &str, data: &str) -> Capa {
+        Capa { id: id.to_string(), last_updated: data.to_string(), ..capa_exemplo() }
+    }
+
+    // As Revistas são um extra: não podem impedir a publicação dos jornais.
+    #[test]
+    fn guarda_ignora_revistas_vazias() {
+        let mut resultado: IndexMap<String, Vec<Capa>> = IndexMap::new();
+        resultado.insert("Jornais Nacionais".to_string(), vec![capa_exemplo()]);
+        resultado.insert(REVISTAS.to_string(), Vec::new());
+
+        assert!(seccoes_vazias(&resultado).is_empty());
+    }
+
+    // O SAPO lista a Viajar e a Teste Saúde em Economia e em Revistas. A app
+    // indexa por id, por isso cada uma só pode aparecer numa secção.
+    #[test]
+    fn revistas_nao_repetem_titulos_de_outras_seccoes() {
+        let mut resultado: IndexMap<String, Vec<Capa>> = IndexMap::new();
+        resultado.insert("Economia e Gestão".to_string(), vec![capa("viajar", "2026-10-08")]);
+
+        let revistas = sem_repetidas(
+            vec![capa("viajar", "2026-10-08"), capa("lux", "2026-12-23")],
+            &resultado,
+        );
+
+        assert_eq!(revistas.iter().map(|c| c.id.as_str()).collect::<Vec<_>>(), vec!["lux"]);
+    }
+
+    #[test]
+    fn revistas_mais_recentes_primeiro() {
+        let mut capas = vec![
+            capa("antiga", "2022-12-20"),
+            capa("lux", "2026-12-23"),
+            capa("maria", "2026-12-23"),
+            capa("fugas", "2026-12-26"),
+        ];
+
+        ordenar_mais_recentes_primeiro(&mut capas);
+
+        assert_eq!(
+            capas.iter().map(|c| c.id.as_str()).collect::<Vec<_>>(),
+            vec!["fugas", "lux", "maria", "antiga"]
+        );
     }
 }

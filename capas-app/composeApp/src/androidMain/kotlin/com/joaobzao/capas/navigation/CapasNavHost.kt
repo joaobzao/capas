@@ -154,9 +154,7 @@ fun CapasNavHost(
                 val capasToShow = if (source == DETAIL_SOURCE_FAVORITES) {
                     state.favorites
                 } else {
-                    state.capas?.let { capas ->
-                        (capas.mainNewspapers + capas.sportNewspapers + capas.economyNewspapers + capas.regionalNewspapers + capas.internationalNewspapers)
-                    } ?: emptyList()
+                    state.capas?.allCapas() ?: emptyList()
                 }
 
                 val initialPage = capasToShow.indexOfFirst { it.id == id }

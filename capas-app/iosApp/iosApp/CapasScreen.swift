@@ -9,6 +9,7 @@ enum CapasCategory: CaseIterable {
     case economy
     case regional
     case international
+    case magazines
 
     var label: String {
         switch self {
@@ -17,6 +18,7 @@ enum CapasCategory: CaseIterable {
         case .economy: return Strings.categoryEconomy
         case .regional: return Strings.categoryRegional
         case .international: return Strings.categoryInternational
+        case .magazines: return Strings.categoryMagazines
         }
     }
 }
@@ -286,6 +288,8 @@ struct CapasScreen: View {
             return response.regionalNewspapers
         case .international:
             return response.internationalNewspapers
+        case .magazines:
+            return response.magazines
         }
     }
 }

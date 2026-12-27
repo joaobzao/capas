@@ -8,6 +8,7 @@ enum Strings {
     static var categoryEconomy: String { NSLocalizedString("category_economy", comment: "") }
     static var categoryRegional: String { NSLocalizedString("category_regional", comment: "") }
     static var categoryInternational: String { NSLocalizedString("category_international", comment: "") }
+    static var categoryMagazines: String { NSLocalizedString("category_magazines", comment: "") }
 
     static var announceIntlBadge: String { NSLocalizedString("announce_intl_badge", comment: "") }
     static var announceIntlTitle: String { NSLocalizedString("announce_intl_title", comment: "") }
