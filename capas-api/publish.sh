@@ -30,7 +30,7 @@ trap cleanup EXIT
 
 git -C "$REPO" fetch --quiet origin gh-pages
 git -C "$REPO" worktree add --quiet --force "$WT" origin/gh-pages
-cp "$API/public/capas.json" "$API/public/index.html" "$WT/"
+cp "$API/public/capas.json" "$API/public/index.html" "$API/public/icon.png" "$WT/"
 git -C "$WT" add -A
 
 if git -C "$WT" diff --cached --quiet; then

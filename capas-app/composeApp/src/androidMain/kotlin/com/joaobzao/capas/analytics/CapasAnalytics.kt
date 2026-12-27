@@ -114,6 +114,13 @@ object CapasAnalytics {
         }
     }
 
+    /** Pedimos à Play Store o cartão de avaliação (pode não ter sido mostrado). */
+    fun trackReviewPromptRequested(usageDays: Int) {
+        analytics.logEvent("review_prompt_requested") {
+            param("usage_days", usageDays.toLong())
+        }
+    }
+
     /** action: see_covers | dismiss */
     fun trackInternationalAnnouncementSeen(action: String) {
         analytics.logEvent("intl_announcement_seen") {
