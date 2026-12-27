@@ -48,7 +48,7 @@ android {
         applicationId = "com.joaobzao.capas"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 27
+        versionCode = 29
         versionName = "1.3.0"
         ndk {
             debugSymbolLevel = "FULL"
