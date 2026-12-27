@@ -1,6 +1,7 @@
 use reqwest::blocking::Client;
 use scraper::{Html, Selector};
 use serde::Serialize;
+use std::collections::HashMap;
 use std::fs::{create_dir_all, File};
 use std::io::Write;
 use std::thread::sleep;
@@ -189,6 +190,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     //     trocar. Best-effort: nunca falha o run nem esvazia uma secção.
     upgrade_capas_de_baixa_resolucao(&client, &mut resultado);
 
+    // 5c. Capas em que o SAPO está atrasado: usar o vercapas se tiver mais recente.
+    atualizar_com_vercapas(&client, &mut resultado);
+
     // 6. Buscar capas internacionais (frontpages.com / giornalone.it em alta
     //    resolução, kiosko.net como fallback para os jornais não disponíveis)
     let internacional = fetch_international_covers(&client);
@@ -295,6 +299,116 @@ fn melhor_data(alternativa: &str, sapo: &str) -> bool {
     alternativa >= sapo
 }
 
+const VERCAPAS: &str = "https://www.vercapas.com";
+
+// Slug do vercapas → id canónico. Só publicações verificadas como sendo a mesma.
+fn vercapas_id(slug: &str) -> String {
+    match slug {
+        "lequipe" => "l-equipe".to_string(),
+        "jornal-marca" => "marca".to_string(),
+        "meios-e-publicidade" => "meios-publicidade".to_string(),
+        "economia-e-financas" => "economia-financas".to_string(),
+        "jornal-proenca" => "jornal-de-proenca".to_string(),
+        "jornal-o-ericeira" => "o-ericeira".to_string(),
+        "traco-arquitectura-e-design" => "traco-arquitectura-e-design-inactive".to_string(),
+        outro => canonical_id(outro),
+    }
+}
+
+// A homepage do vercapas lista todas as publicações com a data da última capa:
+// <a title="Nome - YYYY-MM-DD" href=".../capa/slug.html">.
+// Devolve id canónico → (slug do vercapas, data).
+fn parse_vercapas_indice(body: &str) -> HashMap<String, (String, String)> {
+    let doc = Html::parse_document(body);
+    let link = Selector::parse(r#"a[title][href*="/capa/"]"#).unwrap();
+    let slug_re = regex::Regex::new(r"/capa/([a-z0-9-]+)\.html$").unwrap();
+    let data_re = regex::Regex::new(r" - (\d{4}-\d{2}-\d{2})$").unwrap();
+
+    doc.select(&link)
+        .filter_map(|a| {
+            let slug = slug_re.captures(a.value().attr("href")?)?[1].to_string();
+            let data = data_re.captures(a.value().attr("title")?.trim())?[1].to_string();
+            Some((vercapas_id(&slug), (slug, data)))
+        })
+        .collect()
+}
+
+// Imagem grande (e a sua data) na página de detalhe. A página traz também
+// miniaturas (/th/) e capas de outras publicações, que são ignoradas.
+fn parse_vercapas_capa(body: &str, slug: &str) -> Option<(String, String)> {
+    let doc = Html::parse_document(body);
+    let img = Selector::parse("img[src]").unwrap();
+    let data_re = regex::Regex::new(r"-(\d{4}-\d{2}-\d{2})-").unwrap();
+    let pasta = format!("/covers/{}/", slug);
+
+    doc.select(&img)
+        .filter_map(|i| i.value().attr("src"))
+        .filter(|src| src.starts_with("https://") && src.contains(&pasta) && !src.contains("/th/"))
+        .find_map(|src| Some((src.to_string(), data_re.captures(src)?[1].to_string())))
+}
+
+fn vercapas_mais_recente(vercapas: &str, atual: &str, hoje: &str) -> bool {
+    !atual.is_empty() && vercapas > atual && vercapas <= hoje
+}
+
+// O SAPO às vezes atrasa-se: troca pela capa do vercapas sempre que esta seja
+// MAIS RECENTE. O critério não é "não é de hoje" porque a maioria dos títulos é
+// semanal ou mensal. Best-effort: o vercapas está atrás da Cloudflare e pode
+// bloquear-nos; qualquer falha deixa ficar a capa que já tínhamos.
+fn atualizar_com_vercapas(client: &Client, resultado: &mut IndexMap<String, Vec<Capa>>) {
+    const MAX_FALHAS: u32 = 3;
+
+    let indice = match get_html(client, &format!("{}/", VERCAPAS)) {
+        Ok(body) => parse_vercapas_indice(&body),
+        Err(e) => {
+            eprintln!("⚠️  vercapas indisponível, ficam as capas do SAPO: {}", e);
+            return;
+        }
+    };
+    if indice.is_empty() {
+        eprintln!("⚠️  vercapas sem capas reconhecíveis (bloqueio ou HTML novo?), ficam as do SAPO");
+        return;
+    }
+
+    let hoje = chrono::Local::now().format("%Y-%m-%d").to_string();
+    let mut trocadas = 0;
+    let mut falhas = 0;
+
+    for capa in resultado.values_mut().flatten() {
+        let Some((slug, data)) = indice.get(&capa.id) else {
+            continue;
+        };
+        if !vercapas_mais_recente(data, &capa.last_updated, &hoje) {
+            continue;
+        }
+
+        sleep(Duration::from_millis(300));
+        let nova = get_html(client, &format!("{}/capa/{}.html", VERCAPAS, slug))
+            .ok()
+            .and_then(|body| parse_vercapas_capa(&body, slug))
+            .filter(|(_, d)| vercapas_mais_recente(d, &capa.last_updated, &hoje))
+            .filter(|(url, _)| image_exists(client, url));
+
+        let Some((url, data)) = nova else {
+            eprintln!("⚠️  {}: falha a obter a capa do vercapas, fica a do SAPO", capa.id);
+            falhas += 1;
+            // Provável bloqueio: não insistir nem atrasar a publicação.
+            if falhas >= MAX_FALHAS {
+                eprintln!("⚠️  vercapas: {} falhas, a desistir", falhas);
+                break;
+            }
+            continue;
+        };
+
+        println!("🔁 {}: {} → {} (vercapas)", capa.id, capa.last_updated, data);
+        capa.url = url;
+        capa.last_updated = data;
+        trocadas += 1;
+    }
+
+    println!("🔁 vercapas: {} capas mais recentes do que no SAPO", trocadas);
+}
+
 // Where a given international cover is sourced from. frontpages.com and its
 // Italian sibling giornalone.it serve 1200px WebP covers behind the same
 // base64-obfuscated `/g/` URL scheme; kiosko.net is the fallback for papers
@@ -351,10 +465,8 @@ fn resolve_source(client: &Client, source: &Source) -> Option<(String, String)> 
     }
 }
 
-// Resolve a cover from a frontpages.com-family page. The full-res `/g/` image
-// URL is base64-encoded in an inline `atob(...)` script; we anchor on the
-// encoded payload (base64 of "/g/" is always "L2cv") so string-splitting of the
-// `atob` call doesn't matter. Falls back to the un-obfuscated `@2x` thumbnail.
+// Resolve a cover from a frontpages.com-family page: first candidate image that
+// actually exists.
 fn fetch_frontpages_cover(client: &Client, domain: &str, path: &str) -> Option<(String, String)> {
     let page_url = format!("{}{}", domain, path);
     sleep(Duration::from_millis(300));
@@ -365,35 +477,51 @@ fn fetch_frontpages_cover(client: &Client, domain: &str, path: &str) -> Option<(
         .map_err(|e| eprintln!("⚠️  {}: {}", page_url, e))
         .ok()?;
 
-    // Full-res /g/ path, base64-encoded.
-    let b64_re = regex::Regex::new(r"L2cv[A-Za-z0-9+/=]+").unwrap();
-    if let Some(m) = b64_re.find(&html) {
-        if let Ok(bytes) = base64::engine::general_purpose::STANDARD.decode(m.as_str()) {
-            if let Ok(decoded_path) = String::from_utf8(bytes) {
-                if decoded_path.starts_with("/g/") {
-                    let url = format!("{}{}", domain, decoded_path);
-                    if image_exists(client, &url) {
-                        let last_updated = date_from_slash_path(&decoded_path);
-                        return Some((url, last_updated));
-                    }
-                }
-            }
-        }
+    let capa = candidatos_frontpages(&html, domain, path)
+        .into_iter()
+        .find(|url| image_exists(client, url))
+        .map(|url| {
+            let last_updated = date_from_slash_path(&url);
+            (url, last_updated)
+        });
+    if capa.is_none() {
+        eprintln!("⚠️  {}: página sem capa reconhecível (o HTML mudou?)", page_url);
     }
+    capa
+}
 
-    // Fallback: the 600x800 retina thumbnail is present un-obfuscated in the HTML.
-    let thumb_re =
-        regex::Regex::new(r"/t/\d{4}/\d{2}/\d{2}/[a-z0-9-]+@2x\.webp").unwrap();
-    if let Some(m) = thumb_re.find(&html) {
-        let thumb_path = m.as_str();
-        let url = format!("{}{}", domain, thumb_path);
-        if image_exists(client, &url) {
-            let last_updated = date_from_slash_path(thumb_path);
-            return Some((url, last_updated));
-        }
-    }
+// Candidate image URLs, best first. The full-res `/g/` image is base64-encoded in
+// an inline script, either as an absolute URL ("https://…" → "aHR0c…", since
+// Dec 2026 on img.giornalone.it) or as a bare path ("/g/…" → "L2cv…"). We anchor
+// on the encoded payload, so how the `atob` call is written doesn't matter. The
+// un-obfuscated `@2x` thumbnail is the fallback. Pages also carry other papers'
+// covers, so the file name must start with this paper's slug.
+fn candidatos_frontpages(html: &str, domain: &str, path: &str) -> Vec<String> {
+    let slug = path.trim_matches('/').trim_start_matches("prima-pagina-");
+    let absoluto = |u: &str| {
+        if u.starts_with('/') { format!("{}{}", domain, u) } else { u.to_string() }
+    };
 
-    None
+    let b64_re = regex::Regex::new(r"(?:aHR0c|L2cv)[A-Za-z0-9+/=]+").unwrap();
+    let full_re = regex::Regex::new(&format!(
+        r"^(?:https://[a-z0-9.-]+)?/g/\d{{4}}/\d{{2}}/\d{{2}}/{}-[a-z0-9]+\.webp$",
+        regex::escape(slug)
+    ))
+    .unwrap();
+    let thumb_re = regex::Regex::new(&format!(
+        r"(?:https://[a-z0-9.-]+)?/t/\d{{4}}/\d{{2}}/\d{{2}}/{}-[a-z0-9]+@2x\.webp",
+        regex::escape(slug)
+    ))
+    .unwrap();
+
+    let full = b64_re
+        .find_iter(html)
+        .filter_map(|m| base64::engine::general_purpose::STANDARD.decode(m.as_str()).ok())
+        .filter_map(|bytes| String::from_utf8(bytes).ok())
+        .find(|u| full_re.is_match(u));
+    let thumb = thumb_re.find(html).map(|m| m.as_str().to_string());
+
+    full.iter().chain(thumb.iter()).map(|u| absoluto(u)).collect()
 }
 
 // Resolve a cover from kiosko.net's no-suffix original (960px), trying today
@@ -563,5 +691,83 @@ mod tests {
         assert!(melhor_data("2026-08-28", "2026-08-28"));
         assert!(melhor_data("2026-08-29", "2026-08-28"));
         assert!(!melhor_data("2026-08-27", "2026-08-28"));
+    }
+
+    // O frontpages/giornalone passou (dez/2026) a codificar o URL absoluto da
+    // imagem, noutro host, em vez do caminho "/g/...".
+    #[test]
+    fn frontpages_extrai_url_absoluto_codificado() {
+        let html = r#"<script>var u=atob('aHR0cHM6Ly9pbWcuZ2lvcm5hbG9uZS5pdC9nLzIwMjYvMTIvMjcvZWwtcGFpcy0wMDAxMjhibHc3Z2k3LndlYnA=');</script>"#;
+
+        assert_eq!(
+            candidatos_frontpages(html, FP, "/el-pais/"),
+            vec!["https://img.giornalone.it/g/2026/12/27/el-pais-000128blw7gi7.webp"]
+        );
+    }
+
+    #[test]
+    fn frontpages_continua_a_aceitar_caminho_relativo() {
+        let b64 = base64::engine::general_purpose::STANDARD.encode("/g/2026/12/17/el-pais-abc123.webp");
+
+        assert_eq!(
+            candidatos_frontpages(&format!("atob('{b64}')"), FP, "/el-pais/"),
+            vec!["https://www.frontpages.com/g/2026/12/17/el-pais-abc123.webp"]
+        );
+    }
+
+    // A primeira miniatura da página do El País é a do El Mundo: o fallback tem
+    // de escolher a do próprio jornal, ou nenhuma.
+    #[test]
+    fn frontpages_miniatura_so_do_proprio_jornal() {
+        let outro = r#"<img srcset="https://img.giornalone.it/t/2026/12/26/el-mundo-231100ar4@2x.webp 2x">"#;
+        let certo = r#"<img srcset="https://img.giornalone.it/t/2026/12/27/corriere-della-sera-030530xln@2x.webp 2x">"#;
+
+        assert!(candidatos_frontpages(outro, FP, "/el-pais/").is_empty());
+        assert_eq!(
+            candidatos_frontpages(&format!("{outro}{certo}"), GN, "/prima-pagina-corriere-della-sera/"),
+            vec!["https://img.giornalone.it/t/2026/12/27/corriere-della-sera-030530xln@2x.webp"]
+        );
+    }
+
+    #[test]
+    fn vercapas_indice_da_slug_e_data_por_id_canonico() {
+        let indice = parse_vercapas_indice(
+            r#"<a title="Jornal Record - 2026-12-27" href="https://www.vercapas.com/capa/record.html"></a>
+               <a title="Marca - 2026-12-27" href="https://www.vercapas.com/capa/jornal-marca.html"></a>
+               <a title="Contactos" href="https://www.vercapas.com/contactos.html"></a>"#,
+        );
+
+        assert_eq!(indice.len(), 2);
+        assert_eq!(indice["record"], ("record".to_string(), "2026-12-27".to_string()));
+        assert_eq!(indice["marca"], ("jornal-marca".to_string(), "2026-12-27".to_string()));
+    }
+
+    // A página de detalhe também tem miniaturas de outras publicações.
+    #[test]
+    fn vercapas_detalhe_da_a_imagem_grande_do_proprio_jornal() {
+        let html = r#"
+            <img data-src="https://imgs.vercapas.com/covers/caras/2026/th/caras-2026-10-12-c9.jpg" src="https://imgs.vercapas.com/images/grey.gif">
+            <img src="https://imgs.vercapas.com/covers/visao/2026/th/visao-2026-12-23-ab.jpg">
+            <img src="https://imgs.vercapas.com/covers/visao/2026/visao-2026-12-23-ab.jpg">"#;
+
+        assert_eq!(
+            parse_vercapas_capa(html, "visao"),
+            Some((
+                "https://imgs.vercapas.com/covers/visao/2026/visao-2026-12-23-ab.jpg".to_string(),
+                "2026-12-23".to_string()
+            ))
+        );
+        assert_eq!(parse_vercapas_capa(html, "caras"), None);
+    }
+
+    #[test]
+    fn vercapas_so_ganha_se_for_mais_recente() {
+        let hoje = "2026-12-27";
+        assert!(vercapas_mais_recente("2026-12-23", "2026-12-16", hoje));
+        assert!(!vercapas_mais_recente("2026-12-23", "2026-12-23", hoje));
+        assert!(!vercapas_mais_recente("2026-12-23", "2026-12-26", hoje));
+        // Data futura é erro da fonte; data do SAPO desconhecida não se compara.
+        assert!(!vercapas_mais_recente("2027-12-23", "2026-12-26", hoje));
+        assert!(!vercapas_mais_recente("2026-12-23", "", hoje));
     }
 }
