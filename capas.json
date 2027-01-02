@@ -341,8 +341,8 @@
     {
       "id": "ole-argentina",
       "nome": "Olé",
-      "url": "https://thumbs.web.sapo.io/?H=1200&W=800&delay_optim=1&epic=V2%3AQ5f%2FUZls6fQwN0E%2BuOQZnzRz8e5VUny0P7jZvfReEveoRVk9yOGEwoH%2B%2BigpD7mbNN7pj3LfvHgx0ev0JmeqHXzzbLSo0l8So23RuU49iuZk3EA1oQRAZcKjDAWe%2BPjJxClVtAgAWVbvvlGFIDSEoA%3D%3D&webp=1",
-      "lastUpdated": "2026-12-30"
+      "url": "https://img.kiosko.net/2027/01/02/ar/ole.jpg",
+      "lastUpdated": "2027-01-02"
     },
     {
       "id": "libero",
@@ -849,8 +849,8 @@
     {
       "id": "diario-as-beiras",
       "nome": "Diário as Beiras",
-      "url": "https://imgs.vercapas.com/covers/diario-as-beiras/2026/diario-as-beiras-2026-12-31-cc030d78.jpg",
-      "lastUpdated": "2026-12-31"
+      "url": "https://imgs.vercapas.com/covers/diario-as-beiras/2027/diario-as-beiras-2027-01-02-e315a35f.jpg",
+      "lastUpdated": "2027-01-02"
     },
     {
       "id": "diario-dos-acores",
@@ -2336,6 +2336,12 @@
       "id": "washington-post",
       "nome": "Washington Post",
       "url": "https://img.giornalone.it/g/2027/01/02/the-washington-post-061806ls03te2.webp",
+      "lastUpdated": "2027-01-02"
+    },
+    {
+      "id": "the-wall-street-journal",
+      "nome": "The Wall Street Journal",
+      "url": "https://img.kiosko.net/2027/01/02/us/wsj.jpg",
       "lastUpdated": "2027-01-02"
     },
     {
